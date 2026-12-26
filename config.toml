@@ -36,5 +36,11 @@ icon_class = "fas"
 display = "say hello"
 uri = "mailto:nolik03@gmail.com?subject=hi"
 
+# Comments with utterances (https://utteranc.es): one GitHub issue per post
+[extra.comments]
+repo = "nolik/nolik.github.io"
+theme = "github-light"
+term = "pathname"
+
 [markdown.highlighting]
 theme = "solarized-light"
