@@ -3,6 +3,8 @@ on:
     branches:
       - master
 name: Build and deploy on push
+permissions:
+  contents: write
 jobs:
   build:
     name: zola-deploy-action
@@ -14,4 +16,4 @@ jobs:
         env:
           PAGES_BRANCH: gh-pages
           BUILD_DIR: .
-          TOKEN: ${{ secrets.TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
