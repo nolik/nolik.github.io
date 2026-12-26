@@ -1,46 +1,49 @@
-{% import "macros.html" as macros %}
 <!DOCTYPE html>
 <html lang="en">
     <head>
-      {% block head %}
+        {% block head %}
         <meta http-equiv="X-UA-Compatible" content="IE=edge" >
         <meta http-equiv="content-type" content="text/html; charset=utf-8">
 
         <!-- SEO -->
-        {% if page.title %}
+        {% if page and page.title %}
         <title> {{ page.title }} | {{ config.title }} </title>
         {% else %}
         <title> {{ config.title }} </title>
         {% endif %}
 
         <!-- Enable responsiveness on mobile devices-->
-        <meta name="viewport"  content="width=device-width, initial-scale=1.0, maximum-scale=1" >
+        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1" >
 
         <!--  css -->
-        <link rel="stylesheet"  href="{{ config.base_url }}/ergo.css" >
+        <link rel="stylesheet" href="{{ get_url(path="ergo.css") }}" >
 
         <!-- fonts -->
         <!-- preload  -->
         <link rel="preload" href="https://fonts.googleapis.com/css?family=Montserrat:200,300,300i,400,500,500i,600,700,800,900|Raleway" as="style">
-        <link rel="preload"  href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous" as="style" >
         <!-- load -->
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:200,300,300i,400,500,500i,600,700,800,900|Raleway">
-        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css"  integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
-      {% endblock head %}
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.3.1/css/all.css" integrity="sha384-mzrmE5qonljUremFsqc01SB46JvROS7bZs3IO2EmfFsd15uHvIt+Y8vEf7N7fWAU" crossorigin="anonymous">
+        {% endblock head %}
+
+        {% block rss %}
+        {% if config.generate_feeds %}
+        <link rel="alternate" type="{{ <feed_mimetype feed_filename={config.feed_filenames[0]} /> }}" title="{{ config.title }} RSS" href="{{ get_url(path=config.feed_filenames[0], trailing_slash=false) }}">
+        {% endif %}
+        {% endblock rss %}
     </head>
 
     <body>
-      {% block menu %}
-        {{ macros::menu(title=config.title, siteurl=config.base_url, extra=config.extra, rss=config.generate_rss) }}
-      {% endblock menu %}
+      {% include "menu.html" %}
 
       {% block content %} {% endblock content %}
       {% block pagination %} {% endblock pagination %}
 
       <footer>
         {% block footer %}
-          {{ macros::mini_logo(classes="", title=config.title, siteurl=config.base_url, logourl=config.extra.profile) }}
-          {{ macros::social_list(classes="foot_list", bsize="extra_small", extra=config.extra, siteurl=config.base_url, rss=config.generate_rss) }}
+          {% set base_url = get_url(path="/", lang=lang) %}
+          {{ <mini_logo classes="" title={config.title} siteurl={base_url} logourl={config.extra.profile} /> }}
+          {{ <social_list classes="foot_list" bsize="extra_small" config={config} /> }}
         {% endblock footer %}
       </footer>
     </body>
